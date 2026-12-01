@@ -1,0 +1,3825 @@
+{
+ "client_os": "linux",
+ "extra": null,
+ "go": "go1.26.11",
+ "groups": [
+  {
+   "category": "chat",
+   "lang": "es",
+   "regime": "warm_prefix",
+   "runs": 40,
+   "ok": 40,
+   "errors": 0,
+   "latency_completed": {
+    "n": 40,
+    "p50_ms": 677.561,
+    "p95_ms": 2556.385,
+    "min_ms": 378.11,
+    "max_ms": 2654.075
+   },
+   "latency_all": {
+    "n": 40,
+    "p50_ms": 677.561,
+    "p95_ms": 2556.385,
+    "min_ms": 378.11,
+    "max_ms": 2654.075
+   }
+  },
+  {
+   "category": "chat",
+   "lang": "en",
+   "regime": "warm_prefix",
+   "runs": 40,
+   "ok": 40,
+   "errors": 0,
+   "latency_completed": {
+    "n": 40,
+    "p50_ms": 620.666,
+    "p95_ms": 1517.522,
+    "min_ms": 519.855,
+    "max_ms": 1554.652
+   },
+   "latency_all": {
+    "n": 40,
+    "p50_ms": 620.666,
+    "p95_ms": 1517.522,
+    "min_ms": 519.855,
+    "max_ms": 1554.652
+   }
+  },
+  {
+   "category": "llm_tool",
+   "lang": "es",
+   "regime": "warm_prefix",
+   "runs": 60,
+   "ok": 50,
+   "errors": 0,
+   "latency_completed": {
+    "n": 60,
+    "p50_ms": 3485.963,
+    "p95_ms": 6389.228,
+    "min_ms": 1994.537,
+    "max_ms": 6436.485
+   },
+   "latency_all": {
+    "n": 60,
+    "p50_ms": 3485.963,
+    "p95_ms": 6389.228,
+    "min_ms": 1994.537,
+    "max_ms": 6436.485
+   }
+  },
+  {
+   "category": "llm_tool",
+   "lang": "en",
+   "regime": "warm_prefix",
+   "runs": 60,
+   "ok": 50,
+   "errors": 0,
+   "latency_completed": {
+    "n": 60,
+    "p50_ms": 3046.946,
+    "p95_ms": 5088.347,
+    "min_ms": 2222.902,
+    "max_ms": 5486.115
+   },
+   "latency_all": {
+    "n": 60,
+    "p50_ms": 3046.946,
+    "p95_ms": 5088.347,
+    "min_ms": 2222.902,
+    "max_ms": 5486.115
+   }
+  }
+ ],
+ "kind": "direct-backend",
+ "label": "Firebat LXC, llama.cpp b12274, n_ctx 16384, PicoClaw service running",
+ "model": "/opt/models/Qwen3-4B-Q4_K_M.gguf",
+ "regime": "warm_prefix",
+ "reps": 10,
+ "runs": [
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 900.507,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 3,
+   "prefill_ms": 416.266,
+   "gen_ms": 457.903,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 717.854,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.046,
+   "gen_ms": 448.744,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 677.561,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.848,
+   "gen_ms": 402.786,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 620.666,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 265.961,
+   "gen_ms": 349.812,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2515.93,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 53,
+   "prefill_ms": 268.783,
+   "gen_ms": 2241.138,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1554.652,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 266.297,
+   "gen_ms": 1252.277,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 383.061,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 276.36,
+   "gen_ms": 100.99,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 524.884,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 268.754,
+   "gen_ms": 254.062,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4473.389,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2050.744,
+   "gen_ms": 2410.572,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2887.403,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 717.7919999999999,
+   "gen_ms": 2160.833,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2731.814,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 719.241,
+   "gen_ms": 2004.934,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3845.212,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 717.092,
+   "gen_ms": 3122.125,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2467.784,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 710.358,
+   "gen_ms": 1746.8249999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2465.733,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 707.48,
+   "gen_ms": 1748.936,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3711.48,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 96,
+   "prefill_ms": 1600.702,
+   "gen_ms": 2067.064,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2232.016,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 273.372,
+   "gen_ms": 1955.574,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 5823.78,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 93,
+   "cached_tokens": 606,
+   "prefill_ms": 1085.342,
+   "gen_ms": 4729.7880000000005,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3934.611,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 57,
+   "cached_tokens": 603,
+   "prefill_ms": 1083.234,
+   "gen_ms": 2844.641,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 5486.115,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 305,
+   "prefill_ms": 1619.797,
+   "gen_ms": 3816.947,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3533.213,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1075.6390000000001,
+   "gen_ms": 2447.486,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 760.91,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 266.501,
+   "gen_ms": 449.711,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 715.736,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.674,
+   "gen_ms": 449.221,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 670.658,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 267.804,
+   "gen_ms": 398.255,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 616.312,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 265.959,
+   "gen_ms": 348.363,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2520.566,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 53,
+   "prefill_ms": 268.483,
+   "gen_ms": 2250.35,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1517.512,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 265.455,
+   "gen_ms": 1242.79,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 378.169,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 274.761,
+   "gen_ms": 101.576,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 522.219,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 267.619,
+   "gen_ms": 252.843,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4477.924,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2049.752,
+   "gen_ms": 2422.053,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2892.046,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 722.427,
+   "gen_ms": 2163.216,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2733.586,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 719.123,
+   "gen_ms": 2008.096,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3852.828,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 715.78,
+   "gen_ms": 3130.966,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2470.665,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 709.85,
+   "gen_ms": 1751.202,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2460.058,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 707.5360000000001,
+   "gen_ms": 1746.453,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2407.721,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 42,
+   "cached_tokens": 294,
+   "prefill_ms": 280.276,
+   "gen_ms": 2115.836,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2234.089,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 271.819,
+   "gen_ms": 1956.273,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 6393.344,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 104,
+   "cached_tokens": 606,
+   "prefill_ms": 1085.526,
+   "gen_ms": 5301.371999999999,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3779.937,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1081.951,
+   "gen_ms": 2691.701,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4953.956,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 405,
+   "prefill_ms": 1067.651,
+   "gen_ms": 3833.5589999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3529.624,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1073.5639999999999,
+   "gen_ms": 2446.692,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 748.385,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.243,
+   "gen_ms": 449.114,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 714.75,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.185,
+   "gen_ms": 448.429,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 667.054,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.07,
+   "gen_ms": 397.109,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 615.745,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 265.162,
+   "gen_ms": 348.833,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2556.385,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 47,
+   "cached_tokens": 53,
+   "prefill_ms": 267.951,
+   "gen_ms": 2285.284,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1515.197,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 264.733,
+   "gen_ms": 1241.107,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 379.691,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 276.134,
+   "gen_ms": 101.305,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 520.767,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 269.519,
+   "gen_ms": 249.083,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4475.156,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2051.807,
+   "gen_ms": 2413.909,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2886.088,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 719.469,
+   "gen_ms": 2160.718,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2732.916,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 726.385,
+   "gen_ms": 2000.402,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3851.877,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 714.9739999999999,
+   "gen_ms": 3130.7740000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2459.841,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 707.755,
+   "gen_ms": 1746.137,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2462.147,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 709.539,
+   "gen_ms": 1746.538,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2354.423,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 294,
+   "prefill_ms": 280.754,
+   "gen_ms": 2061.899,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2236.075,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 273.424,
+   "gen_ms": 1959.907,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 6436.485,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 105,
+   "cached_tokens": 606,
+   "prefill_ms": 1085.017,
+   "gen_ms": 5345.276,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3778.082,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1083.945,
+   "gen_ms": 2688.075,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4932.901,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 405,
+   "prefill_ms": 1064.961,
+   "gen_ms": 3816.342,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3531.512,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1073.498,
+   "gen_ms": 2452.382,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 748.026,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.135,
+   "gen_ms": 449.113,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 717.009,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 265.075,
+   "gen_ms": 450.043,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 668.361,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.767,
+   "gen_ms": 397.722,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 616.613,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 266.08,
+   "gen_ms": 348.819,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2495.443,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 53,
+   "prefill_ms": 268.264,
+   "gen_ms": 2224.891,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1513.587,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 264.618,
+   "gen_ms": 1238.709,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 378.315,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 275.095,
+   "gen_ms": 101.303,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 520.76,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 268.398,
+   "gen_ms": 250.187,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4487.424,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2055.523,
+   "gen_ms": 2422.13,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3046.946,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 874.72,
+   "gen_ms": 2161.163,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2739.351,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 719.7819999999999,
+   "gen_ms": 2012.845,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3851.837,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 716.934,
+   "gen_ms": 3128.4849999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2461.878,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 711.384,
+   "gen_ms": 1744.244,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2472.035,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 711.325,
+   "gen_ms": 1754.574,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 1994.537,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 34,
+   "cached_tokens": 294,
+   "prefill_ms": 278.745,
+   "gen_ms": 1703.631,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2227.645,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 271.223,
+   "gen_ms": 1953.718,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4879.379,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 75,
+   "cached_tokens": 606,
+   "prefill_ms": 1087.6309999999999,
+   "gen_ms": 3785.368,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3788.922,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1084.905,
+   "gen_ms": 2697.813,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 5098.419,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 405,
+   "prefill_ms": 1067.051,
+   "gen_ms": 3979.0739999999996,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3519.532,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1072.189,
+   "gen_ms": 2441.602,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 747.142,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 262.851,
+   "gen_ms": 449.885,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 714.031,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 263.208,
+   "gen_ms": 449.013,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 669.82,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.6,
+   "gen_ms": 398.956,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 616.826,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 266.46,
+   "gen_ms": 348.3,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2494.526,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 53,
+   "prefill_ms": 267.522,
+   "gen_ms": 2224.848,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1521.637,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 265.607,
+   "gen_ms": 1246.471,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 378.11,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 274.504,
+   "gen_ms": 101.42,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 524.205,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 268.275,
+   "gen_ms": 253.696,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4474.247,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2054.906,
+   "gen_ms": 2413.1490000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2880.103,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 717.5319999999999,
+   "gen_ms": 2156.474,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2736.483,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 718.49,
+   "gen_ms": 2011.452,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3850.735,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 716.99,
+   "gen_ms": 3127.7960000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2465.588,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 709.5930000000001,
+   "gen_ms": 1749.884,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2462.251,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 710.5799999999999,
+   "gen_ms": 1744.894,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2400.774,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 42,
+   "cached_tokens": 294,
+   "prefill_ms": 280.343,
+   "gen_ms": 2108.118,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2229.431,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 272.084,
+   "gen_ms": 1954.396,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 6389.228,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 104,
+   "cached_tokens": 606,
+   "prefill_ms": 1086.318,
+   "gen_ms": 5296.631,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3787.522,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1087.032,
+   "gen_ms": 2693.478,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 5088.347,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 405,
+   "prefill_ms": 1066.379,
+   "gen_ms": 3970.27,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3530.201,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1079.529,
+   "gen_ms": 2440.6580000000004,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 750.011,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 262.574,
+   "gen_ms": 448.561,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 713.629,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 262.307,
+   "gen_ms": 449.493,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 670.99,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.349,
+   "gen_ms": 400.572,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 615.259,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 266.204,
+   "gen_ms": 347.239,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2654.075,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 53,
+   "prefill_ms": 269.094,
+   "gen_ms": 2382.741,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1516.195,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 265.972,
+   "gen_ms": 1240.285,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 381.03,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 274.932,
+   "gen_ms": 103.905,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 519.855,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 268.497,
+   "gen_ms": 249.513,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4478.123,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2056.797,
+   "gen_ms": 2415.182,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2885.473,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 719.4860000000001,
+   "gen_ms": 2159.913,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2724.973,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 718.741,
+   "gen_ms": 2000.154,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3846.771,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 715.3720000000001,
+   "gen_ms": 3125.445,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2461.481,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 708.852,
+   "gen_ms": 1746.6019999999999,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2466.294,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 708.8130000000001,
+   "gen_ms": 1751.519,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2355.294,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 294,
+   "prefill_ms": 280.193,
+   "gen_ms": 2062.824,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2233.131,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 272.825,
+   "gen_ms": 1957.592,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 6388.076,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 104,
+   "cached_tokens": 606,
+   "prefill_ms": 1085.123,
+   "gen_ms": 5296.4169999999995,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3789.622,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1086.9270000000001,
+   "gen_ms": 2695.357,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4932.759,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 405,
+   "prefill_ms": 1066.791,
+   "gen_ms": 3810.083,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3531.645,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1078.507,
+   "gen_ms": 2447.128,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 745.835,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.819,
+   "gen_ms": 446.079,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 712.75,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 263.525,
+   "gen_ms": 447.479,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 668.991,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.121,
+   "gen_ms": 398.85,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 616.924,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 265.589,
+   "gen_ms": 349.528,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2054.428,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 37,
+   "cached_tokens": 53,
+   "prefill_ms": 267.498,
+   "gen_ms": 1785.172,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1513.63,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 266.254,
+   "gen_ms": 1238.136,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 379.589,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 274.706,
+   "gen_ms": 103.173,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 522.479,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 270.283,
+   "gen_ms": 250.476,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4485.907,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2061.322,
+   "gen_ms": 2418.634,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2886.198,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 716.777,
+   "gen_ms": 2163.357,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2733.725,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 717.5340000000001,
+   "gen_ms": 2010.1329999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3855.435,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 716.969,
+   "gen_ms": 3132.448,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2465.654,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 713.511,
+   "gen_ms": 1746.1550000000002,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2462.708,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 708.017,
+   "gen_ms": 1748.664,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2355.371,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 294,
+   "prefill_ms": 280.737,
+   "gen_ms": 2061.904,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2228.704,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 272.236,
+   "gen_ms": 1953.486,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4880.453,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 75,
+   "cached_tokens": 606,
+   "prefill_ms": 1086.172,
+   "gen_ms": 3787.6040000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3789.879,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1087.219,
+   "gen_ms": 2695.8860000000004,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4928.977,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 405,
+   "prefill_ms": 1068.315,
+   "gen_ms": 3807.4219999999996,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3526.045,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1075.925,
+   "gen_ms": 2444.584,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 750.147,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 265.743,
+   "gen_ms": 449.2,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 715.393,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 265.044,
+   "gen_ms": 448.634,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 669.293,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.247,
+   "gen_ms": 399.119,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 614.299,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 265.842,
+   "gen_ms": 346.696,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2650.505,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 53,
+   "prefill_ms": 268.814,
+   "gen_ms": 2379.73,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1517.367,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 266.436,
+   "gen_ms": 1241.955,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 379.471,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 276.533,
+   "gen_ms": 100.99,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 520.487,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 268.968,
+   "gen_ms": 249.679,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4502.68,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2065.437,
+   "gen_ms": 2430.423,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2886.064,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 718.616,
+   "gen_ms": 2161.455,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2731.165,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 717.8389999999999,
+   "gen_ms": 2006.3719999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3855.318,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 717.1220000000001,
+   "gen_ms": 3131.614,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2465.959,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 710.6400000000001,
+   "gen_ms": 1749.167,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2459.975,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 707.129,
+   "gen_ms": 1746.491,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2105.307,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 294,
+   "prefill_ms": 280.506,
+   "gen_ms": 1812.159,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2234.225,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 273.513,
+   "gen_ms": 1957.557,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 6402.699,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 104,
+   "cached_tokens": 606,
+   "prefill_ms": 1086.19,
+   "gen_ms": 5310.111,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3791.09,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1088.904,
+   "gen_ms": 2695.6670000000004,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 5090.749,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 405,
+   "prefill_ms": 1067.478,
+   "gen_ms": 3970.685,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3532.612,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1075.238,
+   "gen_ms": 2451.575,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 747.972,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.478,
+   "gen_ms": 448.818,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 715.667,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 265.263,
+   "gen_ms": 448.525,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 669.342,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.367,
+   "gen_ms": 398.83,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 616.611,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 265.42,
+   "gen_ms": 349.49,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2551.919,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 47,
+   "cached_tokens": 53,
+   "prefill_ms": 270.152,
+   "gen_ms": 2279.599,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1517.376,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 265.519,
+   "gen_ms": 1241.672,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 379.67,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 276.691,
+   "gen_ms": 101.18,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 521.864,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 269.327,
+   "gen_ms": 250.756,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4493.463,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2062.874,
+   "gen_ms": 2424.6059999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2885.037,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 720.341,
+   "gen_ms": 2158.726,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2733.14,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 718.36,
+   "gen_ms": 2008.2,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3879.805,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 742.429,
+   "gen_ms": 3131.452,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2460.985,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 710.173,
+   "gen_ms": 1744.763,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2457.766,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 707.751,
+   "gen_ms": 1743.646,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2355.512,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 294,
+   "prefill_ms": 281.03,
+   "gen_ms": 2062.023,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2225.942,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 273.261,
+   "gen_ms": 1949.935,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4881.053,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 75,
+   "cached_tokens": 606,
+   "prefill_ms": 1086.882,
+   "gen_ms": 3788.072,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3943.322,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 57,
+   "cached_tokens": 603,
+   "prefill_ms": 1089.068,
+   "gen_ms": 2847.969,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4927.853,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 405,
+   "prefill_ms": 1067.866,
+   "gen_ms": 3807.585,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3485.963,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 413,
+   "prefill_ms": 1076.5729999999999,
+   "gen_ms": 2403.916,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 745.841,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 263.222,
+   "gen_ms": 448.387,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 714.165,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 53,
+   "prefill_ms": 264.967,
+   "gen_ms": 447.536,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 667.982,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 53,
+   "prefill_ms": 268.853,
+   "gen_ms": 397.434,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 615.723,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 53,
+   "prefill_ms": 266.047,
+   "gen_ms": 347.934,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2545.87,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 47,
+   "cached_tokens": 53,
+   "prefill_ms": 267.994,
+   "gen_ms": 2276.118,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 1517.522,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 53,
+   "prefill_ms": 266.092,
+   "gen_ms": 1241.875,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 378.129,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 53,
+   "prefill_ms": 275.481,
+   "gen_ms": 100.876,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 523.175,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 53,
+   "prefill_ms": 268.345,
+   "gen_ms": 252.889,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4488.376,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 331,
+   "prefill_ms": 2061.894,
+   "gen_ms": 2420.251,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2884.293,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 556,
+   "prefill_ms": 720.532,
+   "gen_ms": 2156.703,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2729.787,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 559,
+   "prefill_ms": 718.614,
+   "gen_ms": 2005.065,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3852.107,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 555,
+   "prefill_ms": 717.972,
+   "gen_ms": 3127.63,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2463.443,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 558,
+   "prefill_ms": 712.6610000000001,
+   "gen_ms": 1744.672,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 2463.998,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 555,
+   "prefill_ms": 709.643,
+   "gen_ms": 1747.565,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2346.728,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 294,
+   "prefill_ms": 279.092,
+   "gen_ms": 2054.836,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 2222.902,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 294,
+   "prefill_ms": 272.983,
+   "gen_ms": 1947.063,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4899.526,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 75,
+   "cached_tokens": 606,
+   "prefill_ms": 1089.048,
+   "gen_ms": 3804.15,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3783.983,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 603,
+   "prefill_ms": 1088.778,
+   "gen_ms": 2688.8630000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 4952.921,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 405,
+   "prefill_ms": 1068.916,
+   "gen_ms": 3830.5289999999995,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "warm_prefix",
+   "ok": true,
+   "total_ms": 3531.615,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 413,
+   "prefill_ms": 1075.912,
+   "gen_ms": 2450.089,
+   "truncated": false
+  }
+ ],
+ "started_utc": "2026-11-25T18:36:58Z",
+ "ttft": "not measured (no streaming)",
+ "validity": "PicoClaw service left running; overlap with its use not excluded"
+}

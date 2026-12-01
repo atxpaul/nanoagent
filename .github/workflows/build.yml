@@ -1,0 +1,66 @@
+# Reusable: vet, test and build the release binaries. Called by ci.yml on
+# every push and pull request, and by release.yml for tags.
+name: build
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: version embedded in the binary
+        type: string
+        default: dev
+    outputs:
+      artifact:
+        description: name of the uploaded artifact with the binaries
+        value: ${{ jobs.build.outputs.artifact }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: vet
+        run: go vet ./...
+      - name: test
+        run: go test -race -count=1 ./...
+      - name: gofmt
+        run: test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal; exit 1; }
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: build
+        env:
+          CGO_ENABLED: "0"
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p dist
+          for arch in amd64 arm64; do
+            GOOS=linux GOARCH=$arch go build -trimpath \
+              -ldflags="-s -w -X main.version=$VERSION" \
+              -o dist/nanoagent-linux-$arch ./cmd/nanoagent
+          done
+          cd dist && sha256sum nanoagent-linux-* > SHA256SUMS && cat SHA256SUMS
+      - name: check the version is embedded
+        run: test "$(./dist/nanoagent-linux-amd64 version)" = "${{ inputs.version }}"
+      - id: name
+        run: echo "artifact=nanoagent-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.artifact }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

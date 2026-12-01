@@ -1,0 +1,17 @@
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+.env
+*.env
+!*.example.env
+config.yaml
+config.local.yaml
+*.pem
+*.key
+benchmarks/results/raw/
+.claude/settings.local.json
+
+# Local deploy settings (server address)
+deploy.local.mk

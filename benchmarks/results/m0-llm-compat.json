@@ -1,0 +1,181 @@
+{
+  "model": "/opt/models/Qwen3-4B-Q4_K_M.gguf",
+  "no_think_mechanism": "think_template_kwargs",
+  "probes": [
+    {
+      "name": "props",
+      "ok": true,
+      "detail": {
+        "build": "b12274-202c1a229",
+        "n_ctx": 16384,
+        "slots": 1,
+        "template_caps": {
+          "reasoning_effort_levels": [],
+          "supports_object_arguments": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": false,
+          "supports_reasoning_effort": false,
+          "supports_string_content": true,
+          "supports_system_role": true,
+          "supports_tool_calls": true,
+          "supports_tools": true,
+          "supports_typed_content": false
+        },
+        "template_has_enable_thinking": true,
+        "template_has_tools": true
+      }
+    },
+    {
+      "name": "think_template_kwargs",
+      "ok": true,
+      "detail": {
+        "completion_tokens": 3,
+        "finish": "stop",
+        "ms": 1551,
+        "reasoning_chars": 0,
+        "think_tag_in_content": false
+      }
+    },
+    {
+      "name": "think_reasoning_effort",
+      "ok": true,
+      "detail": {
+        "completion_tokens": 3,
+        "finish": "stop",
+        "ms": 157,
+        "reasoning_chars": 0,
+        "think_tag_in_content": false
+      }
+    },
+    {
+      "name": "think_reasoning_budget_tok",
+      "ok": true,
+      "detail": {
+        "completion_tokens": 3,
+        "finish": "stop",
+        "ms": 151,
+        "reasoning_chars": 0,
+        "think_tag_in_content": false
+      }
+    },
+    {
+      "name": "think_server_default",
+      "ok": true,
+      "detail": {
+        "completion_tokens": 3,
+        "finish": "stop",
+        "ms": 152,
+        "reasoning_chars": 0,
+        "think_tag_in_content": false
+      }
+    },
+    {
+      "name": "tool_round_trip_en",
+      "ok": true,
+      "detail": {
+        "args": "{\"timezone\": \"Asia/Tokyo\"}",
+        "grounded": true,
+        "id_present": true,
+        "name": "get_time",
+        "prompt_tokens": [
+          169,
+          230
+        ]
+      }
+    },
+    {
+      "name": "tool_round_trip_es",
+      "ok": true,
+      "detail": {
+        "args": "{\"timezone\": \"Asia/Tokyo\"}",
+        "grounded": true,
+        "id_present": true,
+        "name": "get_time",
+        "prompt_tokens": [
+          170,
+          231
+        ]
+      }
+    },
+    {
+      "name": "tool_not_forced_on_chat",
+      "ok": true
+    },
+    {
+      "name": "count_plain",
+      "ok": true,
+      "detail": {
+        "counted": 19,
+        "tools_rendered": false,
+        "usage": 19
+      }
+    },
+    {
+      "name": "count_with_tools",
+      "ok": true,
+      "detail": {
+        "counted": 169,
+        "tools_rendered": true,
+        "usage": 169
+      }
+    },
+    {
+      "name": "context_overflow_is_error",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "typed": true
+      }
+    },
+    {
+      "name": "prefix_cache_reuse",
+      "ok": true,
+      "detail": {
+        "first": {
+          "cache_n": 3,
+          "prompt_n": 378,
+          "prompt_ms": 2416.96,
+          "predicted_n": 3,
+          "predicted_ms": 104.994
+        },
+        "second": {
+          "cache_n": 370,
+          "prompt_n": 11,
+          "prompt_ms": 273.8,
+          "predicted_n": 3,
+          "predicted_ms": 104.946
+        }
+      }
+    },
+    {
+      "name": "tool_set_change_cache",
+      "ok": true,
+      "detail": {
+        "1_tools": {
+          "cache_n": 183,
+          "prompt_n": 163,
+          "prompt_ms": 1233.217,
+          "predicted_n": 3,
+          "predicted_ms": 104.027
+        },
+        "2_same_tools": {
+          "cache_n": 345,
+          "prompt_n": 1,
+          "prompt_ms": 52.006,
+          "predicted_n": 3,
+          "predicted_ms": 101.337
+        },
+        "3_no_tools": {
+          "cache_n": 183,
+          "prompt_n": 18,
+          "prompt_ms": 272.808,
+          "predicted_n": 3,
+          "predicted_ms": 102.478
+        }
+      }
+    }
+  ],
+  "utc": "2026-11-25T18:28:19Z",
+  "environment": "llama.cpp b12274-202c1a229, Qwen3-4B Q4_K_M sha256 f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a, n_ctx 16384, np 1, --reasoning off --reasoning-budget 0; PicoClaw service running",
+  "caveat": "The server already disables reasoning, so the think_* probes cannot show which request mechanism works on its own."
+}

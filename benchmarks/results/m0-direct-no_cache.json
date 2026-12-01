@@ -1,0 +1,3825 @@
+{
+ "client_os": "linux",
+ "extra": null,
+ "go": "go1.26.11",
+ "groups": [
+  {
+   "category": "chat",
+   "lang": "es",
+   "regime": "no_cache",
+   "runs": 40,
+   "ok": 40,
+   "errors": 0,
+   "latency_completed": {
+    "n": 40,
+    "p50_ms": 1167.274,
+    "p95_ms": 3166.727,
+    "min_ms": 879.95,
+    "max_ms": 3198.503
+   },
+   "latency_all": {
+    "n": 40,
+    "p50_ms": 1167.274,
+    "p95_ms": 3166.727,
+    "min_ms": 879.95,
+    "max_ms": 3198.503
+   }
+  },
+  {
+   "category": "chat",
+   "lang": "en",
+   "regime": "no_cache",
+   "runs": 40,
+   "ok": 40,
+   "errors": 0,
+   "latency_completed": {
+    "n": 40,
+    "p50_ms": 1024.095,
+    "p95_ms": 2023.949,
+    "min_ms": 866.972,
+    "max_ms": 2066.152
+   },
+   "latency_all": {
+    "n": 40,
+    "p50_ms": 1024.095,
+    "p95_ms": 2023.949,
+    "min_ms": 866.972,
+    "max_ms": 2066.152
+   }
+  },
+  {
+   "category": "llm_tool",
+   "lang": "es",
+   "regime": "no_cache",
+   "runs": 60,
+   "ok": 50,
+   "errors": 0,
+   "latency_completed": {
+    "n": 60,
+    "p50_ms": 6395.124,
+    "p95_ms": 9589.524,
+    "min_ms": 3733.681,
+    "max_ms": 9792.525
+   },
+   "latency_all": {
+    "n": 60,
+    "p50_ms": 6395.124,
+    "p95_ms": 9589.524,
+    "min_ms": 3733.681,
+    "max_ms": 9792.525
+   }
+  },
+  {
+   "category": "llm_tool",
+   "lang": "en",
+   "regime": "no_cache",
+   "runs": 60,
+   "ok": 49,
+   "errors": 0,
+   "latency_completed": {
+    "n": 60,
+    "p50_ms": 6569.889,
+    "p95_ms": 7595.984,
+    "min_ms": 3680.884,
+    "max_ms": 8570.058
+   },
+   "latency_all": {
+    "n": 60,
+    "p50_ms": 6569.889,
+    "p95_ms": 7595.984,
+    "min_ms": 3680.884,
+    "max_ms": 8570.058
+   }
+  }
+ ],
+ "kind": "direct-backend",
+ "label": "Firebat LXC, llama.cpp b12274, n_ctx 16384, PicoClaw service running",
+ "model": "/opt/models/Qwen3-4B-Q4_K_M.gguf",
+ "regime": "no_cache",
+ "reps": 10,
+ "runs": [
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 903.039,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.241,
+   "gen_ms": 446.969,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 872.386,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 421.717,
+   "gen_ms": 448.409,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1168.652,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 768.001,
+   "gen_ms": 398.517,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1126.982,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 772.372,
+   "gen_ms": 352.772,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3003.098,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 0,
+   "prefill_ms": 767.896,
+   "gen_ms": 2230.448,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2018.641,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 766.239,
+   "gen_ms": 1242.664,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 879.95,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 776.72,
+   "gen_ms": 101.448,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1019.751,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 766.939,
+   "gen_ms": 251.117,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6794.399,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4372.0199999999995,
+   "gen_ms": 2413.511,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6552.221,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4385.576,
+   "gen_ms": 2160.614,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6382.822,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4375.849,
+   "gen_ms": 2001.015,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7508.331,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4369.465,
+   "gen_ms": 3132.767,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6129.175,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4369.638,
+   "gen_ms": 1753.491,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6116.505,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4362.249,
+   "gen_ms": 1747.4119999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4092.486,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2022.951,
+   "gen_ms": 2056.663,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3970.912,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2014.867,
+   "gen_ms": 1953.121,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9209.328,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 93,
+   "cached_tokens": 0,
+   "prefill_ms": 4474.326,
+   "gen_ms": 4727.993,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7163.938,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4461.196,
+   "gen_ms": 2696.6220000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7571.285,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 0,
+   "prefill_ms": 3553.292,
+   "gen_ms": 3964.572,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 0,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6030.46,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 0,
+   "prefill_ms": 3575.1639999999998,
+   "gen_ms": 2446.504,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 902.116,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.179,
+   "gen_ms": 448.118,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 872.221,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.021,
+   "gen_ms": 451.535,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1171.333,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 770.126,
+   "gen_ms": 399.297,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1116.141,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 770.126,
+   "gen_ms": 343.885,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3050.219,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 47,
+   "cached_tokens": 0,
+   "prefill_ms": 769.358,
+   "gen_ms": 2278.799,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2066.153,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 768.509,
+   "gen_ms": 1243.93,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 883.777,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 780.557,
+   "gen_ms": 101.225,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1016.938,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 766.927,
+   "gen_ms": 248.171,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6827.039,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4400.521000000001,
+   "gen_ms": 2419.993,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6551.674,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4382.264999999999,
+   "gen_ms": 2163.237,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6392.97,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4379.157,
+   "gen_ms": 2007.768,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7516.398,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4369.536,
+   "gen_ms": 3140.862,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6123.911,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4376.688,
+   "gen_ms": 1741.187,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6109.195,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4357.071,
+   "gen_ms": 1746.192,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4086.907,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2013.477,
+   "gen_ms": 2060.982,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3971.433,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2014.018,
+   "gen_ms": 1954.743,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9569.592,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 100,
+   "cached_tokens": 0,
+   "prefill_ms": 4467.48,
+   "gen_ms": 5095.536,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7174.182,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4456.976,
+   "gen_ms": 2711.128,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7595.984,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 0,
+   "prefill_ms": 3572.719,
+   "gen_ms": 3971.84,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 1,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 5971.729,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 3569.744,
+   "gen_ms": 2396.158,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 901.15,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 418.762,
+   "gen_ms": 447.941,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 869.883,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.408,
+   "gen_ms": 448.779,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1167.689,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 767.464,
+   "gen_ms": 398.009,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1118.594,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 767.475,
+   "gen_ms": 348.895,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3050.421,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 47,
+   "cached_tokens": 0,
+   "prefill_ms": 768.683,
+   "gen_ms": 2280.03,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2019.263,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 767.271,
+   "gen_ms": 1241.431,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 883.477,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 777.018,
+   "gen_ms": 104.499,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1018.496,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 768.463,
+   "gen_ms": 248.256,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6797.016,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4375.184,
+   "gen_ms": 2415.6279999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6554.087,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4384.107,
+   "gen_ms": 2163.303,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6395.124,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4381.269,
+   "gen_ms": 2007.2109999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7496.266,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4358.085999999999,
+   "gen_ms": 3132.0789999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6130.349,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4373.242,
+   "gen_ms": 1750.257,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6129.976,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4375.462,
+   "gen_ms": 1747.567,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3733.681,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 34,
+   "cached_tokens": 0,
+   "prefill_ms": 2015.153,
+   "gen_ms": 1705.773,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3980.788,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2020.399,
+   "gen_ms": 1957.454,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 8272.944,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 75,
+   "cached_tokens": 0,
+   "prefill_ms": 4469.3,
+   "gen_ms": 3796.951,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7155.426,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4446.579,
+   "gen_ms": 2702.5209999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7431.754,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 0,
+   "prefill_ms": 3554.6409999999996,
+   "gen_ms": 3825.3199999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 2,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6022.542,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 0,
+   "prefill_ms": 3564.8590000000004,
+   "gen_ms": 2452.122,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 900.408,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 418.891,
+   "gen_ms": 446.36,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 866.972,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 418.124,
+   "gen_ms": 447.129,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1167.274,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 767.498,
+   "gen_ms": 398.08,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1120.864,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 769.506,
+   "gen_ms": 349.671,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3193.629,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 0,
+   "prefill_ms": 768.329,
+   "gen_ms": 2423.49,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2023.949,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 770.61,
+   "gen_ms": 1243.566,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 880.986,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 777.071,
+   "gen_ms": 101.801,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1017.083,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 766.73,
+   "gen_ms": 248.244,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6789.628,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4366.373,
+   "gen_ms": 2417.147,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6557.102,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4382.29,
+   "gen_ms": 2168.17,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6396.39,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4376.199,
+   "gen_ms": 2013.98,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7515.719,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4374.005,
+   "gen_ms": 3135.7870000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6122.275,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4372.308,
+   "gen_ms": 1743.423,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6185.762,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4429.278,
+   "gen_ms": 1749.9589999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4095.827,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2020.588,
+   "gen_ms": 2062.731,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3986.481,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2021.037,
+   "gen_ms": 1962.707,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9183.108,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 93,
+   "cached_tokens": 0,
+   "prefill_ms": 4461.532,
+   "gen_ms": 4715.396,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7167.29,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4456.421,
+   "gen_ms": 2704.643,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7451.627,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 0,
+   "prefill_ms": 3585.0640000000003,
+   "gen_ms": 3813.816,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 3,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6598.864,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 61,
+   "cached_tokens": 0,
+   "prefill_ms": 3578.901,
+   "gen_ms": 3014.151,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2266.471,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.068,
+   "gen_ms": 447.649,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 868.474,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 418.785,
+   "gen_ms": 447.998,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1172.124,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 770.888,
+   "gen_ms": 399.406,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1119.209,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 768.195,
+   "gen_ms": 348.868,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3005.169,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 0,
+   "prefill_ms": 767.73,
+   "gen_ms": 2235.366,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2021.302,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 768.609,
+   "gen_ms": 1242.535,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 882.375,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 778.805,
+   "gen_ms": 101.646,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1018.461,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 767.801,
+   "gen_ms": 248.92,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6808.976,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4374.965,
+   "gen_ms": 2425.636,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6556.473,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4384.981,
+   "gen_ms": 2164.716,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6412.931,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4401.844,
+   "gen_ms": 2004.628,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7502.735,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4372.432,
+   "gen_ms": 3124.265,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6123.211,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4367.994,
+   "gen_ms": 1749.231,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6126.493,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4367.14,
+   "gen_ms": 1753.248,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 5306.521,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 3235.374,
+   "gen_ms": 2058.688,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3985.061,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2027.414,
+   "gen_ms": 1954.955,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9232.316,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 93,
+   "cached_tokens": 0,
+   "prefill_ms": 4468.216,
+   "gen_ms": 4757.973,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7148.236,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4447.738,
+   "gen_ms": 2694.313,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7445.799,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 0,
+   "prefill_ms": 3557.6589999999997,
+   "gen_ms": 3834.666,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 4,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7000.8,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 69,
+   "cached_tokens": 0,
+   "prefill_ms": 3576.371,
+   "gen_ms": 3418.508,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 904.245,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.942,
+   "gen_ms": 447.528,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 868.868,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.616,
+   "gen_ms": 447.495,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1168.356,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 768.825,
+   "gen_ms": 397.808,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1118.726,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 768.405,
+   "gen_ms": 348.297,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3004.348,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 0,
+   "prefill_ms": 768.818,
+   "gen_ms": 2233.293,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1573.665,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 17,
+   "cached_tokens": 0,
+   "prefill_ms": 770.906,
+   "gen_ms": 793.1,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 881.004,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 777.267,
+   "gen_ms": 101.514,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1022.013,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 769.898,
+   "gen_ms": 250.318,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6802.612,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4379.258,
+   "gen_ms": 2416.999,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6560.415,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4386.743,
+   "gen_ms": 2167.559,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6406.201,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4390.349,
+   "gen_ms": 2009.565,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7519.156,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4385.453,
+   "gen_ms": 3127.485,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6126.161,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4374.305,
+   "gen_ms": 1745.618,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6127.969,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4375.303,
+   "gen_ms": 1746.245,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 5310.875,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 3235.36,
+   "gen_ms": 2062.548,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3982.387,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2025.435,
+   "gen_ms": 1954.079,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9590.681,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 100,
+   "cached_tokens": 0,
+   "prefill_ms": 4463.796,
+   "gen_ms": 5120.62,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7152.642,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4452.879,
+   "gen_ms": 2692.932,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7608.647,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 0,
+   "prefill_ms": 3583.8689999999997,
+   "gen_ms": 3971.899,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 5,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6592.992,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 61,
+   "cached_tokens": 0,
+   "prefill_ms": 3582.584,
+   "gen_ms": 3004.281,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 903.982,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 418.905,
+   "gen_ms": 449.028,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 871,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.66,
+   "gen_ms": 449.545,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1169.111,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 769.109,
+   "gen_ms": 397.942,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1122.142,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 769.321,
+   "gen_ms": 350.6,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3166.727,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 777.6,
+   "gen_ms": 2386.957,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2018.216,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 766.428,
+   "gen_ms": 1242.143,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 881.11,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 777.994,
+   "gen_ms": 101.261,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1019.699,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 768.123,
+   "gen_ms": 249.785,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6804.667,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4382.29,
+   "gen_ms": 2416.397,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6550.985,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4382.213,
+   "gen_ms": 2162.523,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7946.719,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 5926.688,
+   "gen_ms": 2010.307,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7505.784,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4365.151,
+   "gen_ms": 3134.058,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6129.974,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4382.996999999999,
+   "gen_ms": 1740.1109999999999,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6154.874,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4400.026,
+   "gen_ms": 1745.367,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4093.491,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2022.271,
+   "gen_ms": 2055.845,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3984.799,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2025.599,
+   "gen_ms": 1956.433,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9779.101,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 104,
+   "cached_tokens": 0,
+   "prefill_ms": 4480.141,
+   "gen_ms": 5292.567999999999,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7179.279,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4472.025,
+   "gen_ms": 2701.116,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"get_time\"",
+   "total_ms": 3680.884,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    213
+   ],
+   "output_tokens": 22,
+   "cached_tokens": 0,
+   "prefill_ms": 2557.962,
+   "gen_ms": 1070.473,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 6,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 5990.645,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 3585.332,
+   "gen_ms": 2399.714,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 902.932,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 420.079,
+   "gen_ms": 448.578,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 869.585,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.375,
+   "gen_ms": 448.561,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1171.633,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 770.739,
+   "gen_ms": 399.181,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1119.459,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 768.877,
+   "gen_ms": 348.231,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2996.794,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 46,
+   "cached_tokens": 0,
+   "prefill_ms": 769.78,
+   "gen_ms": 2225.276,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2016.667,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 768.872,
+   "gen_ms": 1238.412,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 884.221,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 780.51,
+   "gen_ms": 101.747,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1024.095,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 771.9,
+   "gen_ms": 250.245,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6807.818,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4384.142,
+   "gen_ms": 2417.21,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6562.328,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4391.995,
+   "gen_ms": 2164.2309999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6410.084,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4394.85,
+   "gen_ms": 2008.708,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7511.959,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4378.115,
+   "gen_ms": 3127.3280000000004,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6136.486,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4382.009,
+   "gen_ms": 1747.975,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6138.071,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4386.305,
+   "gen_ms": 1745.315,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4097.724,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2025.228,
+   "gen_ms": 2056.661,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3980.833,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2022.641,
+   "gen_ms": 1955.074,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9589.524,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 100,
+   "cached_tokens": 0,
+   "prefill_ms": 4481.705,
+   "gen_ms": 5101.447,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7162.799,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4473.726000000001,
+   "gen_ms": 2682.91,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7609.713,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 0,
+   "prefill_ms": 3576.482,
+   "gen_ms": 3981.1389999999997,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 7,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6023.388,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 3625.578,
+   "gen_ms": 2392.233,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 903.159,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 419.527,
+   "gen_ms": 449.401,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 875.528,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 426.021,
+   "gen_ms": 447.372,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1174.073,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 771.195,
+   "gen_ms": 400.676,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1120.754,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 771.329,
+   "gen_ms": 347.324,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3050.587,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 47,
+   "cached_tokens": 0,
+   "prefill_ms": 770.943,
+   "gen_ms": 2277.774,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2019.662,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 766.957,
+   "gen_ms": 1243.189,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 881.371,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 778.529,
+   "gen_ms": 100.688,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1020.365,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 769.817,
+   "gen_ms": 248.369,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6817.101,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4389.309,
+   "gen_ms": 2421.593,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6573.253,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4405.744000000001,
+   "gen_ms": 2161.51,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6423.402,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4409.005,
+   "gen_ms": 2008.418,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7513.489,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4378.164,
+   "gen_ms": 3129.343,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6156.19,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4396.408,
+   "gen_ms": 1753.6999999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6135.744,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4381.29,
+   "gen_ms": 1748.1979999999999,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4108.417,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2036.812,
+   "gen_ms": 2059.297,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3994.201,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2034.459,
+   "gen_ms": 1956.928,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 9792.525,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 104,
+   "cached_tokens": 0,
+   "prefill_ms": 4478.094,
+   "gen_ms": 5308.241,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7179.483,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4473.26,
+   "gen_ms": 2699.457,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 8570.058,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 80,
+   "cached_tokens": 0,
+   "prefill_ms": 4547.354,
+   "gen_ms": 3970.5969999999998,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 8,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 5986.945,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 3587.651,
+   "gen_ms": 2392.699,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-hola",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 905.299,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 422.491,
+   "gen_ms": 447.542,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-hey",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 871.637,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    63
+   ],
+   "output_tokens": 10,
+   "cached_tokens": 0,
+   "prefill_ms": 420.849,
+   "gen_ms": 448.887,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-capital",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1173.131,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 9,
+   "cached_tokens": 0,
+   "prefill_ms": 771.436,
+   "gen_ms": 399.578,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-capital",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1122.378,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 8,
+   "cached_tokens": 0,
+   "prefill_ms": 770.014,
+   "gen_ms": 350.337,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-dns",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 3198.503,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    71
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 0,
+   "prefill_ms": 771.065,
+   "gen_ms": 2425.66,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-dns",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 2024.768,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    69
+   ],
+   "output_tokens": 26,
+   "cached_tokens": 0,
+   "prefill_ms": 769.457,
+   "gen_ms": 1244.665,
+   "truncated": false
+  },
+  {
+   "case": "chat-es-suma",
+   "lang": "es",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 890.366,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    81
+   ],
+   "output_tokens": 3,
+   "cached_tokens": 0,
+   "prefill_ms": 787.15,
+   "gen_ms": 101.375,
+   "truncated": false
+  },
+  {
+   "case": "chat-en-translate",
+   "lang": "en",
+   "category": "chat",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 1023.503,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    70
+   ],
+   "output_tokens": 6,
+   "cached_tokens": 0,
+   "prefill_ms": 773.808,
+   "gen_ms": 248.015,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-readme",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6810.766,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    339
+   ],
+   "output_tokens": 49,
+   "cached_tokens": 0,
+   "prefill_ms": 4386.491,
+   "gen_ms": 2418.3450000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-readme",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6569.889,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    289,
+    340
+   ],
+   "output_tokens": 44,
+   "cached_tokens": 0,
+   "prefill_ms": 4401.777,
+   "gen_ms": 2161.779,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-puerto",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6433.934,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    292,
+    339
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 4418.59,
+   "gen_ms": 2009.22,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-port",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7504.831,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    335
+   ],
+   "output_tokens": 63,
+   "cached_tokens": 0,
+   "prefill_ms": 4373.267,
+   "gen_ms": 3125.349,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-dir",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6152.569,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    291,
+    329
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4394.435,
+   "gen_ms": 1750.969,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-dir",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6132.548,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    288,
+    326
+   ],
+   "output_tokens": 36,
+   "cached_tokens": 0,
+   "prefill_ms": 4376.741,
+   "gen_ms": 1748.504,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-revisar",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 4095.373,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    312
+   ],
+   "output_tokens": 41,
+   "cached_tokens": 0,
+   "prefill_ms": 2028.98,
+   "gen_ms": 2053.68,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-review",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": false,
+   "reason": "called \"\", want \"proxmox_list_guests\"",
+   "total_ms": 3985.572,
+   "llm_calls": 1,
+   "prompt_tokens": [
+    310
+   ],
+   "output_tokens": 39,
+   "cached_tokens": 0,
+   "prefill_ms": 2026.952,
+   "gen_ms": 1955.483,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-memoria",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 8227.321,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    316,
+    377
+   ],
+   "output_tokens": 74,
+   "cached_tokens": 0,
+   "prefill_ms": 4481.354,
+   "gen_ms": 3739.041,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-memory",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7168.994,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    313,
+    374
+   ],
+   "output_tokens": 54,
+   "cached_tokens": 0,
+   "prefill_ms": 4477.362,
+   "gen_ms": 2684.748,
+   "truncated": false
+  },
+  {
+   "case": "tool-en-tokyo",
+   "lang": "en",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 7449.992,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    213,
+    274
+   ],
+   "output_tokens": 77,
+   "cached_tokens": 0,
+   "prefill_ms": 3572.116,
+   "gen_ms": 3825.7290000000003,
+   "truncated": false
+  },
+  {
+   "case": "tool-es-tokio",
+   "lang": "es",
+   "category": "llm_tool",
+   "rep": 9,
+   "regime": "no_cache",
+   "ok": true,
+   "total_ms": 6079.605,
+   "llm_calls": 2,
+   "prompt_tokens": [
+    221,
+    282
+   ],
+   "output_tokens": 50,
+   "cached_tokens": 0,
+   "prefill_ms": 3624.314,
+   "gen_ms": 2449.6580000000004,
+   "truncated": false
+  }
+ ],
+ "started_utc": "2026-11-25T18:51:48Z",
+ "ttft": "not measured (no streaming)",
+ "validity": "contaminated: live Telegram use and a test run overlapped; repeat before use"
+}

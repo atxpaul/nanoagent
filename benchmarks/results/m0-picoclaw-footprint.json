@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-25",
+  "picoclaw": "v0.3.1",
+  "picoclaw_commit": "52320f48755852e53b8b6b10b1414a32c3f0a8a8",
+  "go": "go1.26.11",
+  "target": "linux/amd64, CGO_ENABLED=0, -trimpath -ldflags='-s -w'",
+  "adapter_probe_bytes": 11198626,
+  "reference_bytes": 6066338,
+  "packages_linked": 340,
+  "packages_linked_reference": 187,
+  "non_std_packages_linked": 131,
+  "picoclaw_packages_linked": 29,
+  "modules_linked": 33,
+  "modules_in_build_list": 176,
+  "module_graph_edges": 524,
+  "idle_rss": "14480 kB (probe process after 60 s idle, linux/amd64)",
+  "note": "Reference is a minimal program using os.Root, encoding/json and net/http, not the NanoAgent core."
+}

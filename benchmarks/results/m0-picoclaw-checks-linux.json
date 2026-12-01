@@ -1,0 +1,118 @@
+{
+  "arch": "amd64",
+  "checks": [
+    {
+      "name": "cancel_fifo",
+      "status": "fail",
+      "detail": "returned=false after 2.002s err=<nil>"
+    },
+    {
+      "name": "deny_absolute",
+      "status": "pass",
+      "detail": "path escapes workspace: <TMP>/secret.txt"
+    },
+    {
+      "name": "deny_symlink_dir",
+      "status": "pass",
+      "detail": "failed to open file: access denied: openat lndir/secret.txt: path escapes from parent"
+    },
+    {
+      "name": "deny_symlink_file",
+      "status": "pass",
+      "detail": "failed to open file: access denied: openat lnfile: path escapes from parent"
+    },
+    {
+      "name": "deny_traversal",
+      "status": "pass",
+      "detail": "path escapes workspace: ../secret.txt"
+    },
+    {
+      "name": "deny_traversal_deep",
+      "status": "pass",
+      "detail": "path escapes workspace: sub/../../secret.txt"
+    },
+    {
+      "name": "error_hides_host_path",
+      "status": "pass",
+      "detail": "failed to open file: file not found: openat missing.txt: no such file or directory"
+    },
+    {
+      "name": "invalid_list_path_number",
+      "status": "fail",
+      "detail": "<nil>"
+    },
+    {
+      "name": "invalid_read_negative_offset",
+      "status": "pass",
+      "detail": "offset must be >= 0"
+    },
+    {
+      "name": "invalid_read_not_an_object",
+      "status": "pass",
+      "detail": "invalid arguments: json: cannot unmarshal array into Go value of type map[string]interface {}"
+    },
+    {
+      "name": "invalid_read_path_missing",
+      "status": "pass",
+      "detail": "path is required"
+    },
+    {
+      "name": "invalid_read_path_number",
+      "status": "pass",
+      "detail": "path is required"
+    },
+    {
+      "name": "invalid_read_unknown_field",
+      "status": "fail",
+      "detail": "<nil>"
+    },
+    {
+      "name": "list_ok",
+      "status": "pass",
+      "detail": "FILE: README.md\nFILE: big.txt\nDIR:  many\nDIR:  sub\n"
+    },
+    {
+      "name": "missing_is_error",
+      "status": "pass",
+      "detail": "failed to open file: file not found: openat missing.txt: no such file or directory"
+    },
+    {
+      "name": "read_byte_cap",
+      "status": "pass",
+      "detail": "4245 bytes"
+    },
+    {
+      "name": "read_ok",
+      "status": "pass",
+      "detail": "[file: README.md | total: 14 bytes | read: bytes 0-13]\n[END OF FILE - no further content.]\n\nhello fixture\n"
+    },
+    {
+      "name": "upstream_list_bounded",
+      "status": "fail",
+      "detail": "5000 entries, 65000 bytes"
+    },
+    {
+      "name": "wrapped_list_output_capped",
+      "status": "pass",
+      "detail": "4608 bytes"
+    }
+  ],
+  "go": "go1.26.11",
+  "idle": "1m0s",
+  "os": "linux",
+  "picoclaw": "v0.3.1",
+  "rss": "14480 kB",
+  "timing": {
+    "list_dir": {
+      "n": 500,
+      "p50_us": 31,
+      "p95_us": 37
+    },
+    "read_file": {
+      "n": 500,
+      "p50_us": 18,
+      "p95_us": 26
+    }
+  },
+  "environment": "Proxmox LXC, Debian 12, 4 vCPU Ryzen 5 6600H; PicoClaw service running"
+}

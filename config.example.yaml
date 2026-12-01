@@ -1,0 +1,45 @@
+# Every field is optional; these are the defaults unless noted. Unknown fields
+# are rejected. Secrets must be ${VAR} references, never literal values.
+model:
+  base_url: http://127.0.0.1:8080/v1
+  name: qwen3-4b                      # model alias or id served by llama.cpp
+  reasoning: false
+  reasoning_control: template_kwargs  # template_kwargs | reasoning_effort | server
+  temperature: 0.2
+  context_window: 4096
+  max_input_tokens: 2048
+  max_output_tokens: 128
+  max_answer_tokens: 256              # answers written after a tool has run
+agent:
+  max_llm_calls: 3
+  max_tool_calls: 2
+  max_exposed_tools: 3
+  max_generated_tokens_per_turn: 384
+  turn_timeout: 60s
+  tool_timeout: 10s
+  concurrency: 1
+  queue_capacity: 4
+session:
+  history_token_budget: 500
+  idle_ttl: 168h # one week
+tools:
+  timezone: Europe/Madrid             # default: the host's zone
+  enabled: [get_time]  # also: read_file, list_dir, proxmox_list_guests, proxmox_guest_status
+  # workspace: /srv/nanoagent   # required by read_file, list_dir; keep it outside store.path
+  picoclaw:
+    enabled: false                    # no adapter in this build
+  exec:
+    enabled: false
+channels:
+  telegram:
+    enabled: false
+    token: ${TELEGRAM_BOT_TOKEN}
+    allowed_user_ids: []
+    allowed_chat_ids: []              # in a private chat this equals the user id
+observability:
+  log_level: info
+# Settings entered with /set over Telegram, encrypted with AES-256-GCM.
+# Generate the key with: head -c 32 /dev/urandom | base64
+# store:
+#   path: /var/lib/nanoagent/store.enc
+#   key: ${NANOAGENT_STORE_KEY}

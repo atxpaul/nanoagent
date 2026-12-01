@@ -1,0 +1,46 @@
+[Unit]
+Description=NanoAgent
+After=network-online.target
+Wants=network-online.target
+# Enough starts for prestart.sh to roll back a version that fails three times.
+StartLimitIntervalSec=120
+StartLimitBurst=10
+
+[Service]
+User=nanoagent
+Group=nanoagent
+# Root-owned, mode 0600. systemd reads it before dropping privileges.
+EnvironmentFile=/etc/nanoagent/env
+# Versions live in the state directory; current is switched by /update and
+# /rollback, and by prestart.sh when a new version keeps failing.
+ExecStartPre=-/usr/local/lib/nanoagent/prestart.sh
+ExecStart=/var/lib/nanoagent/current/nanoagent run --config /etc/nanoagent/config.yaml
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+MemoryMax=128M
+TasksMax=64
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+UMask=0077
+# /var/lib/nanoagent: the encrypted settings store, private to the service.
+StateDirectory=nanoagent
+StateDirectoryMode=0700
+# These need mount namespaces; some unprivileged containers refuse them.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target
