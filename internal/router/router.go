@@ -175,6 +175,16 @@ var english = []string{
 }
 
 // Detect picks the language of deterministic replies; Spanish wins ties.
+// QuoteMarker starts the message a user replied to, appended by a channel
+// after their own text. Routing reads only what comes before it.
+const QuoteMarker = "\n\n[In reply to: «"
+
+// Own returns the user's own words, without a quoted message.
+func Own(text string) string {
+	own, _, _ := strings.Cut(text, QuoteMarker)
+	return own
+}
+
 func Detect(text string) Lang {
 	if strings.ContainsAny(strings.ToLower(text), "ñ¿¡áéíóú") {
 		return ES

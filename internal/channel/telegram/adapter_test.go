@@ -17,6 +17,7 @@ import (
 	"unicode/utf16"
 
 	"nanoagent/internal/policy"
+	"nanoagent/internal/router"
 )
 
 const token = "12345:SECRET-TOKEN"
@@ -432,5 +433,19 @@ func TestCommandButtonsCanRestart(t *testing.T) {
 	}
 	if f.offsets[len(f.offsets)-1] != 3 {
 		t.Fatalf("button press not confirmed: %v", f.offsets)
+	}
+}
+
+func TestWithQuote(t *testing.T) {
+	if got := withQuote("hola", "  "); got != "hola" {
+		t.Fatal(got)
+	}
+	got := withQuote("ha dado este error", "Proxmox refused: 501")
+	if router.Own(got) != "ha dado este error" || !strings.Contains(got, "501") {
+		t.Fatal(got)
+	}
+	long := withQuote("x", strings.Repeat("é", 2*maxQuote))
+	if n := len([]rune(long)); n > maxQuote+40 {
+		t.Fatalf("quote not bounded: %d runes", n)
 	}
 }

@@ -32,7 +32,8 @@ type Write struct{ Store tools.SettingsReader }
 func (t Write) Spec() tools.ToolSpec {
 	desc := "Change Proxmox through its API: create, start, stop, reboot, snapshot or delete guests, etc. " +
 		"Give method, path and params as in the Proxmox API, with real node names and IDs. Examples: " +
-		"POST /nodes/NODE/lxc/ID/status/start; POST /nodes/NODE/lxc with vmid, ostemplate (STORAGE:vztmpl/FILE), " +
+		"POST /nodes/NODE/lxc/ID/status/start (status actions: start, stop, shutdown, reboot; VMs also reset, suspend, resume; " +
+		"there is no restart: use reboot); POST /nodes/NODE/lxc with vmid, ostemplate (STORAGE:vztmpl/FILE), " +
 		"hostname, memory, cores, rootfs (STORAGE:SIZE_GB), net0 (name=eth0,bridge=vmbr0,ip=dhcp); " +
 		"for a free ID read /cluster/nextid with proxmox_get. The user approves every call."
 	if !t.configured() {
@@ -92,7 +93,8 @@ type writeArgs struct {
 
 func parseWrite(raw json.RawMessage) (writeArgs, url.Values, error) {
 	var a writeArgs
-	if err := json.Unmarshal(raw, &a); err != nil || !slices.Contains([]string{"POST", "PUT", "DELETE"}, a.Method) {
+	err := json.Unmarshal(raw, &a)
+	if err != nil || !slices.Contains([]string{"POST", "PUT", "DELETE"}, a.Method) {
 		return a, nil, tools.ErrInvalidArgs
 	}
 	a.Path = strings.TrimPrefix(a.Path, "/api2/json")
@@ -101,6 +103,9 @@ func parseWrite(raw json.RawMessage) (writeArgs, url.Values, error) {
 	}
 	if strings.HasPrefix(a.Path, "/access") {
 		return a, nil, tools.Failure("users, tokens and permissions cannot be changed through the agent")
+	}
+	if a.Path, err = statusAction(a.Path); err != nil {
+		return a, nil, err
 	}
 	form := url.Values{}
 	for k, v := range a.Params {
@@ -127,6 +132,33 @@ func (t Write) Execute(_ context.Context, raw json.RawMessage) (tools.ToolResult
 		return tools.ToolResult{}, err
 	}
 	return tools.ToolResult{}, tools.ErrNeedsApproval
+}
+
+var guestStatus = regexp.MustCompile(`^(/nodes/[^/]+/(lxc|qemu)/\d+/status)/([^/]+)$`)
+
+// statusActions are the guest power actions each type has in the Proxmox API.
+var statusActions = map[string][]string{
+	"lxc":  {"start", "stop", "shutdown", "reboot", "suspend", "resume"},
+	"qemu": {"start", "stop", "shutdown", "reboot", "reset", "suspend", "resume"},
+}
+
+// statusAction checks a guest power action before anyone is asked to approve
+// it. The usual word "restart" does not exist in the API: it becomes reboot,
+// so the operator approves the call that is actually sent.
+func statusAction(path string) (string, error) {
+	m := guestStatus.FindStringSubmatch(path)
+	if m == nil {
+		return path, nil
+	}
+	action := strings.ToLower(m[3])
+	if action == "restart" || action == "reload" {
+		action = "reboot"
+	}
+	if !slices.Contains(statusActions[m[2]], action) {
+		return path, tools.Failure(fmt.Sprintf("unknown %s status action %q: use one of %s",
+			m[2], m[3], strings.Join(statusActions[m[2]], ", ")))
+	}
+	return m[1] + "/" + action, nil
 }
 
 var secretParam = regexp.MustCompile(`(?i)pass|secret|key|token`)

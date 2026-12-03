@@ -381,3 +381,25 @@ func TestWriteDescriptionTellsTheTruth(t *testing.T) {
 		t.Fatal(d)
 	}
 }
+
+func TestGuestStatusActions(t *testing.T) {
+	w := Write{settings{"proxmox.token_id": "u@pve!t", "proxmox.token_secret": "xxxx-secret-0000"}}
+	for in, want := range map[string]string{
+		"/nodes/localhost/lxc/101/status/restart": "POST /nodes/localhost/lxc/101/status/reboot",
+		"/nodes/pve/qemu/200/status/Reboot":       "POST /nodes/pve/qemu/200/status/reboot",
+		"/nodes/pve/qemu/200/status/reset":        "POST /nodes/pve/qemu/200/status/reset",
+		"/nodes/pve/lxc/101/status/start":         "POST /nodes/pve/lxc/101/status/start",
+	} {
+		raw := json.RawMessage(`{"method":"POST","path":"` + in + `"}`)
+		if _, action := w.Describe(raw); action != want {
+			t.Errorf("%s: shown %q, want %q", in, action, want)
+		}
+	}
+	// lxc has no reset; unknown actions are explained before approval.
+	for _, bad := range []string{"/nodes/pve/lxc/101/status/reset", "/nodes/pve/lxc/101/status/bounce"} {
+		_, err := w.Execute(context.Background(), json.RawMessage(`{"method":"POST","path":"`+bad+`"}`))
+		if err == nil || errors.Is(err, tools.ErrNeedsApproval) || !strings.Contains(err.Error(), "reboot") {
+			t.Errorf("%s: %v", bad, err)
+		}
+	}
+}

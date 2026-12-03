@@ -136,8 +136,11 @@ type Reply struct {
 func (a *Agent) Handle(ctx context.Context, id policy.Identity, text string) (Reply, error) {
 	start := time.Now()
 	reqID := requestID()
-	d := router.Route(text)
-	a.followUp(id, text, &d)
+	// A quoted message gives the model context but never picks a route or
+	// makes a request look like a change.
+	own := router.Own(text)
+	d := router.Route(own)
+	a.followUp(id, own, &d)
 	ctx, cancel := context.WithTimeout(ctx, a.Limits.Turn)
 	defer cancel()
 

@@ -97,11 +97,15 @@ func (a *Agent) Approve(ctx context.Context, id policy.Identity, approvalID stri
 		"ms", time.Since(start).Milliseconds())
 	rep := Reply{Route: "approval", ToolCalls: 1}
 	if err != nil {
-		n := say(lang, noticeToolFailed)
+		n := say(lang, noticeChangeFailed)
 		if f := tools.Failure(""); errors.As(err, &f) {
 			n += " (" + f.Error() + ")"
 		}
 		rep.Text = n
+		// Keep the failure in the conversation, so "what was that error?"
+		// can be answered.
+		_, action := ap.Describe(json.RawMessage(x.call.Arguments))
+		a.Sessions.Append(id, session.Exchange{User: x.question, Assistant: "[approved action failed: " + action + "] " + n})
 		return rep, err
 	}
 	var shown []string

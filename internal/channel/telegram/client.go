@@ -68,6 +68,9 @@ type update struct {
 		} `json:"chat"`
 		MessageID int64  `json:"message_id"`
 		Text      string `json:"text"`
+		ReplyTo   *struct {
+			Text string `json:"text"`
+		} `json:"reply_to_message"`
 	} `json:"message"`
 }
 

@@ -24,30 +24,33 @@ const (
 	noticeDenied
 	noticeToolFailed
 	noticeTruncated
+	noticeChangeFailed
 )
 
 var notices = map[router.Lang]map[notice]string{
 	router.ES: {
-		noticeUnavailable: "El modelo local no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
-		noticeTimeout:     "No he terminado a tiempo, así que he parado.",
-		noticeCancelled:   "Petición cancelada.",
-		noticeTooLarge:    "La petición es demasiado larga para el modelo. Acórtala o divídela.",
-		noticeLimit:       "He llegado al límite de pasos sin completar la respuesta.",
-		noticeProtocol:    "El modelo ha devuelto una respuesta que no puedo usar.",
-		noticeDenied:      "No puedo hacer eso: solo tengo permiso para consultas.",
-		noticeToolFailed:  "No he podido obtener ese dato.",
-		noticeTruncated:   "[Respuesta cortada: límite de longitud]",
+		noticeUnavailable:  "El modelo local no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
+		noticeTimeout:      "No he terminado a tiempo, así que he parado.",
+		noticeCancelled:    "Petición cancelada.",
+		noticeTooLarge:     "La petición es demasiado larga para el modelo. Acórtala o divídela.",
+		noticeLimit:        "He llegado al límite de pasos sin completar la respuesta.",
+		noticeProtocol:     "El modelo ha devuelto una respuesta que no puedo usar.",
+		noticeDenied:       "No puedo hacer eso: solo tengo permiso para consultas.",
+		noticeToolFailed:   "No he podido obtener ese dato.",
+		noticeTruncated:    "[Respuesta cortada: límite de longitud]",
+		noticeChangeFailed: "No he podido hacer el cambio.",
 	},
 	router.EN: {
-		noticeUnavailable: "The local model is not available right now. Please try again shortly.",
-		noticeTimeout:     "I did not finish in time, so I stopped.",
-		noticeCancelled:   "Request cancelled.",
-		noticeTooLarge:    "The request is too long for the model. Please shorten or split it.",
-		noticeLimit:       "I reached the step limit without completing the answer.",
-		noticeProtocol:    "The model returned a reply I cannot use.",
-		noticeDenied:      "I cannot do that: I only have permission to read.",
-		noticeToolFailed:  "I could not get that information.",
-		noticeTruncated:   "[Reply cut: length limit]",
+		noticeUnavailable:  "The local model is not available right now. Please try again shortly.",
+		noticeTimeout:      "I did not finish in time, so I stopped.",
+		noticeCancelled:    "Request cancelled.",
+		noticeTooLarge:     "The request is too long for the model. Please shorten or split it.",
+		noticeLimit:        "I reached the step limit without completing the answer.",
+		noticeProtocol:     "The model returned a reply I cannot use.",
+		noticeDenied:       "I cannot do that: I only have permission to read.",
+		noticeToolFailed:   "I could not get that information.",
+		noticeTruncated:    "[Reply cut: length limit]",
+		noticeChangeFailed: "I could not make the change.",
 	},
 }
 

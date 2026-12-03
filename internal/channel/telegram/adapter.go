@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"nanoagent/internal/policy"
+	"nanoagent/internal/router"
 )
 
 // CommandResult is the answer to an operator command.
@@ -264,7 +265,26 @@ func (a *Adapter) accept(ctx context.Context, u update) {
 		a.expire(ctx, m.Chat.ID, ids)
 		return
 	}
+	if m.ReplyTo != nil {
+		text = withQuote(text, m.ReplyTo.Text)
+	}
 	a.enqueue(ctx, job{id: id, chat: m.Chat.ID, text: text})
+}
+
+// maxQuote bounds the replied-to text added to a question.
+const maxQuote = 600
+
+// withQuote adds the message being replied to, so "this error" in a reply
+// refers to something the agent can see.
+func withQuote(text, quoted string) string {
+	quoted = strings.TrimSpace(quoted)
+	if quoted == "" {
+		return text
+	}
+	if r := []rune(quoted); len(r) > maxQuote {
+		quoted = string(r[:maxQuote]) + "…"
+	}
+	return text + router.QuoteMarker + quoted + "»]"
 }
 
 // button handles a Run or Cancel press on an approval message.

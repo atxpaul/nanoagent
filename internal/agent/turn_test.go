@@ -13,6 +13,7 @@ import (
 	ctxbudget "nanoagent/internal/context"
 	"nanoagent/internal/llm"
 	"nanoagent/internal/policy"
+	"nanoagent/internal/router"
 	"nanoagent/internal/session"
 	"nanoagent/internal/tools"
 	"nanoagent/internal/tools/native"
@@ -395,6 +396,9 @@ func (t approvableTool) ExecuteApproved(_ context.Context, raw json.RawMessage) 
 	var a struct{ Target, Command string }
 	_ = json.Unmarshal(raw, &a)
 	*t.ran = append(*t.ran, a.Command)
+	if a.Command == "fail" {
+		return tools.ToolResult{}, tools.Failure("refused by the server")
+	}
 	return tools.ToolResult{Text: "done: " + a.Command}, nil
 }
 func (approvableTool) Describe(raw json.RawMessage) (string, string) {
@@ -458,5 +462,33 @@ func TestApprovalExpires(t *testing.T) {
 	id := p.add(pending{created: time.Now().Add(-ApprovalTTL - time.Second)})
 	if _, ok := p.take(id); ok {
 		t.Fatal("expired approval accepted")
+	}
+}
+
+func TestFailedChangeSaysSoAndIsRemembered(t *testing.T) {
+	m := &fakeModel{replies: []llm.Completion{call(`run_command {"target":"node1","command":"fail"}`)}}
+	a, _ := approvalAgent(t, m)
+	r, _ := a.Handle(context.Background(), me, "reinicia el servicio x en node1")
+	got, err := a.Approve(context.Background(), me, r.Approval, true)
+	if err == nil || !strings.Contains(got.Text, "No he podido hacer el cambio") || !strings.Contains(got.Text, "refused by the server") {
+		t.Fatalf("%+v %v", got, err)
+	}
+	h := a.Sessions.History(me)
+	if len(h) == 0 || !strings.Contains(h[len(h)-1].Assistant, "refused by the server") || !strings.Contains(h[len(h)-1].Assistant, "fail") {
+		t.Fatalf("failure not in history: %+v", h)
+	}
+}
+
+func TestQuotedTextDoesNotPickTheRoute(t *testing.T) {
+	m := &fakeModel{replies: []llm.Completion{text("Ese error significa que la acción no existe.")}}
+	a, _ := newAgent(t, m)
+	q := "ha dado este error" + router.QuoteMarker + "No he podido hacer el cambio. (reinicia todas las LXC: 501)»]"
+	r, err := a.Handle(context.Background(), me, q)
+	if err != nil || r.Route != "llm" || len(m.got) == 0 {
+		t.Fatalf("%+v %v", r, err)
+	}
+	last := m.got[len(m.got)-1].Messages
+	if !strings.Contains(last[len(last)-1].Content, "501") {
+		t.Fatal("the model did not see the quoted message")
 	}
 }
