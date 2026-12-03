@@ -122,3 +122,22 @@ func TestSetAcceptsMultiLineValues(t *testing.T) {
 		t.Fatalf("%+v %q", r, m["svc.secret"])
 	}
 }
+
+func TestSetCleansPastedValuesAndExplainsRejections(t *testing.T) {
+	m := mem{}
+	s := New(m, known, nil, nil)
+	// A non-breaking space between key and value, a zero-width space and quotes.
+	r := s.Handle(context.Background(), "/set svc.secret \"ab​c\"")
+	if r.Outcome != "saved" || m["svc.secret"] != "abc" {
+		t.Fatalf("%+v %q", r, m["svc.secret"])
+	}
+	r = s.Handle(context.Background(), "/set svc.url http://x y")
+	if !strings.Contains(r.Reply, `"http://x y"`) {
+		t.Fatal(r.Reply)
+	}
+	sec := New(m, []tools.Setting{{Key: "k", Secret: true, Validate: func(string) error { return errors.New("bad") }}}, nil, nil)
+	r = sec.Handle(context.Background(), "/set k TOPSECRET+x")
+	if strings.Contains(r.Reply, "TOPSECRET") || !strings.Contains(r.Reply, "U+002B") || !strings.Contains(r.Reply, "11 car") {
+		t.Fatal(r.Reply)
+	}
+}

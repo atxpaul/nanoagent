@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 
 	"nanoagent/internal/tools"
 )
@@ -106,11 +107,18 @@ func (s *Settings) set(rest string) Result {
 		r.Reply, r.Outcome = "No hay almacén cifrado configurado / No encrypted store is configured.", "no_store"
 		return r
 	}
+	// Copy and paste can bring invisible characters along; they never belong
+	// in a setting.
+	rest = strings.TrimSpace(strings.Map(func(r rune) rune {
+		if unicode.Is(unicode.Cf, r) {
+			return -1
+		}
+		return r
+	}, rest))
 	// Any space or a new line ends the key, so multi-line values work.
-	rest = strings.TrimSpace(rest)
 	key, value := rest, ""
-	if i := strings.IndexAny(rest, " \t\n"); i >= 0 {
-		key, value = rest[:i], strings.TrimSpace(rest[i:])
+	if i := strings.IndexFunc(rest, unicode.IsSpace); i >= 0 {
+		key, value = rest[:i], unquote(strings.TrimSpace(rest[i:]))
 	}
 	st, ok := s.find(key)
 	if ok {
@@ -122,7 +130,8 @@ func (s *Settings) set(rest string) Result {
 	case value == "":
 		r.Reply, r.Outcome = "✗ Falta el valor / Missing value: /set "+key+" <valor>", "missing_value"
 	case st.Validate != nil && st.Validate(value) != nil:
-		r.Reply = fmt.Sprintf("✗ Valor no válido, no guardado / Invalid value, not saved (%s): %v", key, st.Validate(value))
+		r.Reply = fmt.Sprintf("✗ Valor no válido, no guardado / Invalid value, not saved (%s): %v\n%s",
+			key, st.Validate(value), explain(value, st.Secret))
 		r.Outcome = "invalid_value"
 	default:
 		if err := s.store.Set(key, value); err != nil {
@@ -132,6 +141,42 @@ func (s *Settings) set(rest string) Result {
 		}
 	}
 	return r
+}
+
+// unquote drops quotes or backquotes around the whole value.
+func unquote(v string) string {
+	for _, q := range [][2]string{{"`", "`"}, {`"`, `"`}, {"'", "'"}, {"“", "”"}, {"«", "»"}} {
+		if strings.HasPrefix(v, q[0]) && strings.HasSuffix(v, q[1]) && len(v) > len(q[0])+len(q[1]) {
+			return strings.TrimSpace(v[len(q[0]) : len(v)-len(q[1])])
+		}
+	}
+	return v
+}
+
+// explain tells what was received, so a rejected value can be corrected.
+// A secret is never shown: only its length and the characters that look out
+// of place, by position.
+func explain(v string, secret bool) string {
+	if !secret {
+		if len(v) > 120 {
+			v = v[:120] + "…"
+		}
+		return fmt.Sprintf("Recibido / Received: %q", v)
+	}
+	var odd []string
+	for i, r := range []rune(v) {
+		if !(r < 128 && (unicode.IsLetter(r) || unicode.IsDigit(r))) && !strings.ContainsRune("-_.", r) {
+			odd = append(odd, fmt.Sprintf("%U en la posición / at %d", r, i+1))
+		}
+		if len(odd) == 5 {
+			break
+		}
+	}
+	msg := fmt.Sprintf("Recibidos / Received: %d caracteres / chars", len([]rune(v)))
+	if len(odd) > 0 {
+		msg += "; caracteres raros / odd characters: " + strings.Join(odd, ", ")
+	}
+	return msg
 }
 
 // preview lets the operator check what was stored: secrets show only their
