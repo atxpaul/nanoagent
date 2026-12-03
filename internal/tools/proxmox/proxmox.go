@@ -114,8 +114,8 @@ func newClient(st tools.SettingsReader) (*client, error) {
 	return newClientWith(st, "proxmox.token_id", "proxmox.token_secret", false)
 }
 
-// newClientWith builds a client for one of the two tokens: the read-only one,
-// or the write token used only after the operator approves an action.
+// newClientWith builds a client for a token. A write client may send changes;
+// it is used only after the operator approves an action.
 func newClientWith(st tools.SettingsReader, idKey, secretKey string, write bool) (*client, error) {
 	get := func(k string) string { v, _ := st.Get(k); return v }
 	ep, id, secret, fp, ca := get("proxmox.endpoint"), get(idKey), get(secretKey),
@@ -130,10 +130,6 @@ func newClientWith(st tools.SettingsReader, idKey, secretKey string, write bool)
 		missing = append(missing, "proxmox.fingerprint (or proxmox.ca)")
 	}
 	if len(missing) > 0 {
-		if write {
-			return nil, tools.Failure("I have no permission to change Proxmox: no write token is configured (" +
-				strings.Join(missing, ", ") + "). You can add one with /set; until then I cannot do this.")
-		}
 		return nil, tools.Failure(fmt.Sprintf("Proxmox is not configured: missing %s (see /config)", strings.Join(missing, ", ")))
 	}
 	u, err := endpoint(ep)
@@ -217,7 +213,8 @@ func (c *client) do(ctx context.Context, method, path string, query, form url.Va
 		return tools.Failure("Proxmox rejected the API token")
 	case resp.StatusCode == http.StatusForbidden:
 		if c.write {
-			return tools.Failure("the write token lacks permission for this action")
+			return tools.Failure("Proxmox refused: the API token lacks permission for this action " +
+				"(it needs a role such as PVEVMAdmin; with privilege separation, on the token too)")
 		}
 		return tools.Failure("the API token lacks permission (needs the PVEAuditor role)")
 	case resp.StatusCode != http.StatusOK && c.write:

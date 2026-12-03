@@ -221,9 +221,16 @@ func TestWriteNeedsTokenAndApproval(t *testing.T) {
 	_, s, reqs := fakePVE(t, 200)
 	create := `{"method":"POST","path":"/nodes/pve/lxc","params":{"vmid":105,"hostname":"web","password":"hunter22","unprivileged":true}}`
 	w := Write{s}
-	_, err := w.Execute(context.Background(), json.RawMessage(create))
-	if err == nil || !strings.Contains(err.Error(), "no permission to change Proxmox") {
-		t.Fatalf("missing write token not reported: %v", err)
+	// Without a separate token, changes use the main one: Proxmox decides.
+	if _, err := w.Execute(context.Background(), json.RawMessage(create)); !errors.Is(err, tools.ErrNeedsApproval) {
+		t.Fatal(err)
+	}
+	_, err := w.ExecuteApproved(context.Background(), json.RawMessage(create))
+	if err == nil || !strings.Contains(err.Error(), "lacks permission") {
+		t.Fatalf("refusal not explained: %v", err)
+	}
+	if _, err := (Write{settings{}}).Execute(context.Background(), json.RawMessage(create)); err == nil || !strings.Contains(err.Error(), "not configured") {
+		t.Fatal(err)
 	}
 	s["proxmox.write_token_id"], s["proxmox.write_token_secret"] = "admin@pve!w", "wwww-secret-9999"
 	before := len(*reqs)
@@ -369,7 +376,7 @@ func TestWriteDescriptionTellsTheTruth(t *testing.T) {
 	if d := (Write{s}).Spec().Description; !strings.HasPrefix(d, "UNAVAILABLE") {
 		t.Fatal(d)
 	}
-	s["proxmox.write_token_id"], s["proxmox.write_token_secret"] = "a@pve!w", "secret-123456"
+	s["proxmox.token_id"], s["proxmox.token_secret"] = "a@pve!r", "secret-123456"
 	if d := (Write{s}).Spec().Description; strings.HasPrefix(d, "UNAVAILABLE") {
 		t.Fatal(d)
 	}

@@ -12,21 +12,28 @@ S=/var/lib/nanoagent
 CONFIG=/etc/nanoagent/config.yaml
 LIB=/usr/local/lib/nanoagent
 UNIT=/etc/systemd/system/nanoagent.service
-V=manual-$(date -u +%Y%m%d-%H%M%S)
+T=new-$$
 
 as_agent() { (set -a; . /etc/nanoagent/env; set +a; setpriv --reuid=nanoagent --regid=nanoagent --clear-groups "$@"); }
 state() { sed -n "s/^$1=//p" "$S/update.state" 2>/dev/null | head -n 1; }
 
 install -d -o nanoagent -g nanoagent -m 700 "$S" "$S/releases"
-install -d -o nanoagent -g nanoagent -m 700 "$S/releases/$V.tmp"
-install -o nanoagent -g nanoagent -m 755 "$D/nanoagent" "$S/releases/$V.tmp/nanoagent"
+install -d -o nanoagent -g nanoagent -m 700 "$S/releases/$T.tmp"
+install -o nanoagent -g nanoagent -m 755 "$D/nanoagent" "$S/releases/$T.tmp/nanoagent"
 # The new binary must accept the current config before anything changes.
-if ! as_agent "$S/releases/$V.tmp/nanoagent" tools list --config "$CONFIG" >/dev/null; then
-	rm -rf "$S/releases/$V.tmp"
+if ! as_agent "$S/releases/$T.tmp/nanoagent" tools list --config "$CONFIG" >/dev/null; then
+	rm -rf "$S/releases/$T.tmp"
 	echo "ERROR: the new binary rejects $CONFIG; nothing changed" >&2
 	exit 4
 fi
-mv "$S/releases/$V.tmp" "$S/releases/$V"
+# A release build is named by its version, a local build by the date.
+V=$(as_agent "$S/releases/$T.tmp/nanoagent" version 2>/dev/null || true)
+case $V in
+v[0-9]*) case $V in *[!A-Za-z0-9._+-]*) V= ;; esac ;;
+*) V= ;;
+esac
+[ -n "$V" ] && [ ! -e "$S/releases/$V" ] || V=manual-$(date -u +%Y%m%d-%H%M%S)
+mv "$S/releases/$T.tmp" "$S/releases/$V"
 
 # First run: keep the old binary as a version to go back to.
 if [ ! -L "$S/current" ] && [ -f /usr/local/bin/nanoagent ] && [ ! -L /usr/local/bin/nanoagent ]; then

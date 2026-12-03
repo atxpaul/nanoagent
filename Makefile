@@ -23,18 +23,20 @@ DIST    := dist
 BIN     := $(DIST)/nanoagent
 PKG     := $(DIST)/nanoagent.tgz
 VERSION ?= dev
+REPO    ?= atxpaul/nanoagent
 CONFIG  := /etc/nanoagent/config.yaml
 # Runs a nanoagent command on the server as the service user, with its secrets.
 AS_AGENT := set -a; . /etc/nanoagent/env; set +a; setpriv --reuid=nanoagent --regid=nanoagent --clear-groups
 
 .DEFAULT_GOAL := help
-.PHONY: help test build package deploy deploy-notest restart status logs rollback check host ssh-key ssh-key-install
+.PHONY: help test build package deploy deploy-notest deploy-release restart status logs rollback check host ssh-key ssh-key-install
 
 help:
 	@echo make test           go vet and go test
 	@echo make build          build the Linux binary in $(DIST)/
 	@echo make deploy         test, build, upload and restart - rolls back if it fails to start
 	@echo make deploy-notest  the same without running the tests
+	@echo make deploy-release TAG=v1.2.3  install a GitHub release, as /update does
 	@echo make restart        restart the service
 	@echo make status         service state and last log lines
 	@echo make logs           follow the log - Ctrl+C to stop
@@ -69,6 +71,14 @@ deploy: test deploy-notest
 deploy-notest: host package
 	$(SCP) $(PKG) $(DEPLOY_HOST):$(UP).tgz
 	$(SSH) $(DEPLOY_HOST) "rm -rf $(UP) && mkdir -m 700 $(UP) && tar xzf $(UP).tgz --no-same-owner -C $(UP) && rm -f $(UP).tgz && sh $(UP)/update.sh $(UP)"
+
+# Installs a published release instead of a local build: needs the gh CLI.
+deploy-release: host
+	$(if $(TAG),,$(error TAG is not set: make deploy-release TAG=v1.2.3))
+	gh release download $(TAG) --repo $(REPO) --pattern nanoagent-linux-amd64 --pattern SHA256SUMS --dir $(DIST)/$(TAG) --clobber
+	tar czf $(PKG) -C $(DIST)/$(TAG) nanoagent-linux-amd64 SHA256SUMS -C ../../deploy update.sh prestart.sh -C systemd nanoagent.service
+	$(SCP) $(PKG) $(DEPLOY_HOST):$(UP).tgz
+	$(SSH) $(DEPLOY_HOST) "rm -rf $(UP) && mkdir -m 700 $(UP) && tar xzf $(UP).tgz --no-same-owner -C $(UP) && rm -f $(UP).tgz && cd $(UP) && sha256sum --ignore-missing -c SHA256SUMS && mv nanoagent-linux-amd64 nanoagent && sh $(UP)/update.sh $(UP)"
 
 restart: host
 	$(SSH) $(DEPLOY_HOST) "systemctl restart nanoagent && sleep 3 && systemctl is-active nanoagent"

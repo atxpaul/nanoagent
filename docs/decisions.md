@@ -259,3 +259,10 @@ timeouts and the approval flow. Not yet run against the real hosts.
   confirms a version 20 s after its first successful poll.
 - Buttons carry the exact version, so an old message cannot install anything
   other than what it showed. Details: `docs/updates.md`.
+
+## One Proxmox token is enough (2026-12-03)
+
+- Changes use `proxmox.write_token_*` when both are set, otherwise the main
+  token. Proxmox decides what a token may do; a refusal (403) is reported as
+  missing permission, with the role it needs. The model is told the change
+  tool is unavailable only when no token is configured at all.

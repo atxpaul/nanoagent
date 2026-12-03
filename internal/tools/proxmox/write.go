@@ -15,11 +15,12 @@ import (
 	"nanoagent/internal/tools"
 )
 
-// WriteSettings are the second, optional token used only for approved changes.
+// WriteSettings are an optional second token for approved changes. Without
+// it, changes use the main token; Proxmox decides what that token may do.
 func WriteSettings() []tools.Setting {
 	return []tools.Setting{
-		{Key: "proxmox.write_token_id", Help: "token allowed to change things, user@realm!name (optional)", Validate: match(tokenID, "use user@realm!name")},
-		{Key: "proxmox.write_token_secret", Secret: true, Help: "secret of the write token", Validate: match(tokenSecret, "unexpected format")},
+		{Key: "proxmox.write_token_id", Help: "opcional: otro token solo para cambios; sin él se usa proxmox.token_id / optional separate token for changes", Validate: match(tokenID, "use user@realm!name")},
+		{Key: "proxmox.write_token_secret", Secret: true, Help: "secreto del token de cambios / secret of the separate token", Validate: match(tokenSecret, "unexpected format")},
 	}
 }
 
@@ -36,9 +37,9 @@ func (t Write) Spec() tools.ToolSpec {
 		"for a free ID read /cluster/nextid with proxmox_get. The user approves every call."
 	if !t.configured() {
 		// Read on every request, so the model never pretends it can.
-		desc = "UNAVAILABLE: no write token is configured, so nothing in Proxmox can be created, started, stopped " +
-			"or deleted. If asked to, say at once that you lack permission and that the user can add a write token " +
-			"with /set proxmox.write_token_id and /set proxmox.write_token_secret. Do not ask for details."
+		desc = "UNAVAILABLE: Proxmox is not configured (no API token), so nothing can be created, started, stopped " +
+			"or deleted. If asked to, say so at once and that the user can configure it with /set (see /config). " +
+			"Do not ask for details."
 	}
 	return tools.ToolSpec{
 		Name:        "proxmox_change",
@@ -58,9 +59,26 @@ func (t Write) configured() bool {
 	if t.Store == nil {
 		return false
 	}
+	_, idKey, secretKey := t.keys()
+	id, _ := t.Store.Get(idKey)
+	secret, _ := t.Store.Get(secretKey)
+	return id != "" && secret != ""
+}
+
+// keys picks the token for changes: the separate one when both of its
+// settings are present, otherwise the main one.
+func (t Write) keys() (separate bool, idKey, secretKey string) {
 	id, _ := t.Store.Get("proxmox.write_token_id")
 	secret, _ := t.Store.Get("proxmox.write_token_secret")
-	return id != "" && secret != ""
+	if id != "" && secret != "" {
+		return true, "proxmox.write_token_id", "proxmox.write_token_secret"
+	}
+	return false, "proxmox.token_id", "proxmox.token_secret"
+}
+
+func (t Write) client() (*client, error) {
+	_, idKey, secretKey := t.keys()
+	return newClientWith(t.Store, idKey, secretKey, true)
 }
 
 // Timeout leaves room to follow the task a change starts.
@@ -104,8 +122,8 @@ func (t Write) Execute(_ context.Context, raw json.RawMessage) (tools.ToolResult
 	if _, _, err := parseWrite(raw); err != nil {
 		return tools.ToolResult{}, err
 	}
-	// Report a missing write token now, rather than after the user approves.
-	if _, err := newClientWith(t.Store, "proxmox.write_token_id", "proxmox.write_token_secret", true); err != nil {
+	// Report missing settings now, rather than after the user approves.
+	if _, err := t.client(); err != nil {
 		return tools.ToolResult{}, err
 	}
 	return tools.ToolResult{}, tools.ErrNeedsApproval
@@ -142,7 +160,7 @@ func (t Write) ExecuteApproved(ctx context.Context, raw json.RawMessage) (tools.
 	if err != nil {
 		return tools.ToolResult{}, err
 	}
-	c, err := newClientWith(t.Store, "proxmox.write_token_id", "proxmox.write_token_secret", true)
+	c, err := t.client()
 	if err != nil {
 		return tools.ToolResult{}, err
 	}

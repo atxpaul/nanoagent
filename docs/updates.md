@@ -57,7 +57,9 @@ Everything lives in the service's state directory, so updates need no root.
 ## Deploying from a development machine
 
 `make deploy` installs a local build the same way, as version
-`manual-<date>`, and `make rollback` runs the same rollback as `/rollback`.
+`manual-<date>`; `make deploy-release TAG=v1.2.3` installs a published release
+(checked against its `SHA256SUMS` on the server), named by its version; and
+`make rollback` runs the same rollback as `/rollback`.
 The server address goes in `deploy.local.mk` (ignored by git):
 
 ```make
