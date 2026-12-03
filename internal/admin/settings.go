@@ -116,10 +116,17 @@ func (s *Settings) set(rest string) Result {
 		return r
 	}, rest))
 	// Any space or a new line ends the key, so multi-line values work.
+	// "key value", "key = value" and "key=value" all work.
 	key, value := rest, ""
 	if i := strings.IndexFunc(rest, unicode.IsSpace); i >= 0 {
-		key, value = rest[:i], unquote(strings.TrimSpace(rest[i:]))
+		key, value = rest[:i], strings.TrimSpace(rest[i:])
 	}
+	if k, v, ok := strings.Cut(key, "="); ok {
+		key, value = k, strings.TrimSpace(v+" "+value)
+	} else if strings.HasPrefix(value, "=") {
+		value = strings.TrimSpace(value[1:])
+	}
+	value = unquote(value)
 	st, ok := s.find(key)
 	if ok {
 		r.Key = key // only declared names reach the log

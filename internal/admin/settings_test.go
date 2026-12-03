@@ -141,3 +141,12 @@ func TestSetCleansPastedValuesAndExplainsRejections(t *testing.T) {
 		t.Fatal(r.Reply)
 	}
 }
+
+func TestSetAcceptsAnEqualsSign(t *testing.T) {
+	for _, text := range []string{"/set svc.url = https://h", "/set svc.url=https://h", "/set svc.url =https://h", "/set svc.url \"https://h\""} {
+		m := mem{}
+		if r := New(m, known, nil, nil).Handle(context.Background(), text); r.Outcome != "saved" || m["svc.url"] != "https://h" {
+			t.Errorf("%q: %+v %q", text, r, m["svc.url"])
+		}
+	}
+}
